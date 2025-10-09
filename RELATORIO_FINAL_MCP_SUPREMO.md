@@ -44,6 +44,8 @@
   - `robo_mcp_supremo.py` (Sistema principal)
   - `mcp_memory_data.json` (Base de dados)
   - Logs automáticos de sessão
+- **Branch**: `bot-vson1` (Versão 1 do Bot)
+- **Repositório**: https://github.com/contatoroyalclubms-sudo/copalite-betanobot
 
 ### 5. **Everything MCP** ✅
 

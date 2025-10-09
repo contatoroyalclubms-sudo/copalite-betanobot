@@ -1,0 +1,167 @@
+# 🎯 CONFIGURAÇÃO SISTEMA BACCARAT AUTO-BETTING
+# Arquivo de configuração principal
+
+# === PLATAFORMA ===
+platform:
+  primary: "betano"
+  urls:
+    betano: "https://www.betano.bet.br"
+    stake: "https://stake.com"
+    blaze: "https://blaze.com"
+  
+  credentials:
+    username: "Artnerleo@gmail.com"
+    password: "Leo22#22"
+  
+  # Timeouts
+  page_timeout: 30000      # 30 segundos
+  element_timeout: 10000   # 10 segundos
+  bet_timeout: 5000        # 5 segundos
+
+# === CONFIGURAÇÕES DE APOSTA ===
+betting:
+  # Parâmetros gerais
+  initial_bankroll: 1000.0  # Banca inicial em R$
+  min_bet: 5.0             # Aposta mínima
+  max_bet: 500.0           # Aposta máxima
+  
+  # Estratégia Kelly
+  kelly_fraction: 0.25     # Fração conservadora do Kelly (25%)
+  min_confidence: 65.0     # Confiança mínima para apostar (%)
+  
+  # Timing
+  min_betting_time: 8      # Tempo mínimo para apostar (segundos)
+  bet_delay: 1.0          # Delay após cada aposta (segundos)
+  
+  # Fichas disponíveis (ordenadas da menor para maior)
+  available_chips: [1, 2, 5, 10, 25, 50, 100, 250, 500]
+
+# === PROTEÇÕES DE RISCO ===
+risk_management:
+  # Stop Loss
+  daily_loss_limit: 200.0    # Perda máxima diária (R$)
+  session_loss_limit: 100.0  # Perda máxima por sessão (R$)
+  
+  # Take Profit
+  daily_profit_target: 300.0   # Meta de lucro diária (R$)
+  session_profit_target: 150.0 # Meta de lucro por sessão (R$)
+  
+  # Drawdown Protection
+  max_drawdown_percent: 15.0   # Drawdown máximo (%)
+  
+  # Streak Protection
+  max_losing_streak: 5         # Parar após N perdas seguidas
+  cooldown_after_streak: 300   # Pausa após streak (segundos)
+
+# === ANÁLISE DE PADRÕES ===
+pattern_analysis:
+  # Histórico mínimo necessário
+  min_history_length: 10
+  max_history_length: 100
+  
+  # Padrões a analisar
+  analyze_streaks: true
+  analyze_alternation: true
+  analyze_clusters: true
+  analyze_gaps: true
+  
+  # Pesos dos padrões (soma deve ser 1.0)
+  pattern_weights:
+    streak: 0.3
+    alternation: 0.2
+    cluster: 0.2
+    statistical: 0.3
+    
+  # Configurações específicas
+  min_streak_length: 3
+  max_streak_to_bet: 8
+  
+# === BROWSER E PLAYWRIGHT ===
+browser:
+  # Configurações do navegador
+  headless: false              # true para modo invisível
+  slow_mo: 500                # Delay entre ações (ms)
+  
+  # Diretório de dados persistentes
+  user_data_dir: "browser_data"
+  
+  # Configurações de rede
+  ignore_https_errors: true
+  
+  # Downloads
+  downloads_path: "downloads"
+  
+  # Screenshot e debugging
+  screenshot_on_error: true
+  video_recording: false
+  
+# === LOGGING ===
+logging:
+  level: "INFO"              # DEBUG, INFO, WARNING, ERROR
+  console_output: true       # Mostrar logs no console
+  file_output: true         # Salvar logs em arquivo
+  
+  # Arquivos de log
+  main_log: "logs/baccarat_bot.log"
+  error_log: "logs/errors.log"
+  betting_log: "logs/betting_history.log"
+  
+  # Rotação de logs
+  max_file_size: "10MB"
+  backup_count: 5
+  
+# === NOTIFICAÇÕES ===
+notifications:
+  enabled: false
+  
+  # Telegram (opcional)
+  telegram:
+    enabled: false
+    bot_token: ""
+    chat_id: ""
+    
+  # Eventos para notificar
+  notify_on:
+    session_start: true
+    big_win: true          # Ganho > 50R$
+    big_loss: true         # Perda > 50R$
+    stop_loss_hit: true
+    take_profit_hit: true
+    error: true
+
+# === MONITORAMENTO ===
+monitoring:
+  # Métricas de performance
+  track_performance: true
+  save_session_data: true
+  
+  # Arquivo de estatísticas
+  stats_file: "logs/betting_stats.json"
+  
+  # Backup automático
+  auto_backup: true
+  backup_interval: 3600    # 1 hora em segundos
+  
+# === MODO DEBUG ===
+debug:
+  enabled: true
+  verbose_logging: true
+  save_screenshots: true
+  save_page_source: false
+  simulate_bets: false      # true para não fazer apostas reais
+  
+# === SEGURANÇA ===
+security:
+  # Randomização para parecer humano
+  humanize_actions: true
+  random_delays: true
+  mouse_movements: true
+  
+  # Detecção anti-bot
+  detect_captcha: true
+  detect_account_blocks: true
+  
+  # Pausas aleatórias
+  random_pause_min: 5       # Mínimo 5 segundos
+  random_pause_max: 15      # Máximo 15 segundos
+  random_pause_frequency: 10 # A cada 10 apostas

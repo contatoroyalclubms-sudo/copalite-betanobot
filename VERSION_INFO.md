@@ -12,6 +12,7 @@
 ## 🛠️ RECURSOS DESTA VERSÃO
 
 ### **Funcionalidades Principais**
+
 - ✅ Integração completa de todos os MCPs
 - ✅ Sistema de automação Betano 100% funcional
 - ✅ Análise em tempo real com Playwright
@@ -20,6 +21,7 @@
 - ✅ Sequential Thinking para análise estratégica
 
 ### **Otimizações Implementadas**
+
 - ⚡ Timing otimizado: 33s → 20s por ciclo (39% ganho)
 - 🎯 Precisão de predição: 80%+ de confiança
 - 🔄 Automação completa de navegação
@@ -51,12 +53,14 @@ copalite-betanobot/
 ## 🎯 PRÓXIMAS VERSÕES
 
 ### **bot-vson2** (Planejado)
+
 - [ ] Machine Learning integrado
 - [ ] Análise multi-mesa simultânea
 - [ ] Dashboard web em tempo real
 - [ ] API REST para integração
 
 ### **bot-vson3** (Futuro)
+
 - [ ] IA avançada para padrões complexos
 - [ ] Integração com múltiplas plataformas
 - [ ] Sistema de alertas inteligentes
@@ -67,6 +71,7 @@ copalite-betanobot/
 ## 📈 HISTÓRICO DE COMMITS
 
 ### Commit Inicial
+
 - **Hash**: `b1b19ff`
 - **Mensagem**: "🚀 Initial commit: Betano Bot MCP Complete System - All MCPs integrated"
 - **Arquivos**: 33 arquivos adicionados
@@ -77,16 +82,19 @@ copalite-betanobot/
 ## 🔧 COMO USAR ESTA VERSÃO
 
 1. **Clone o repositório**:
+
    ```bash
    git clone https://github.com/contatoroyalclubms-sudo/copalite-betanobot.git
    ```
 
 2. **Mude para o branch correto**:
+
    ```bash
    git checkout bot-vson1
    ```
 
 3. **Instale dependências**:
+
    ```bash
    pip install -r requirements.txt
    ```

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            width: 350px;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin: 0;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .subtitle {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        
+        .status-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            backdrop-filter: blur(10px);
+        }
+        
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 8px 0;
+            font-size: 13px;
+        }
+        
+        .status-label {
+            font-weight: 500;
+        }
+        
+        .status-value {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+        }
+        
+        .status-connected {
+            background: rgba(34, 197, 94, 0.8);
+        }
+        
+        .status-disconnected {
+            background: rgba(239, 68, 68, 0.8);
+        }
+        
+        .button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 5px 0;
+        }
+        
+        .button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-1px);
+        }
+        
+        .button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .logs {
+            max-height: 120px;
+            overflow-y: auto;
+            font-size: 11px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 5px;
+            padding: 8px;
+            margin: 10px 0;
+        }
+        
+        .log-item {
+            margin: 2px 0;
+            opacity: 0.9;
+        }
+        
+        .indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
+        }
+        
+        .indicator.green {
+            background: #22c55e;
+        }
+        
+        .indicator.red {
+            background: #ef4444;
+        }
+        
+        .indicator.yellow {
+            background: #f59e0b;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="title">🎯 Baccarat MCP</div>
+        <div class="subtitle">Evolution Gaming Monitor</div>
+    </div>
+    
+    <div class="status-card">
+        <div class="status-item">
+            <span class="status-label">
+                <span class="indicator" id="connectionIndicator"></span>
+                MCP Server
+            </span>
+            <span class="status-value" id="mcpStatus">Verificando...</span>
+        </div>
+        
+        <div class="status-item">
+            <span class="status-label">
+                <span class="indicator" id="gameIndicator"></span>
+                Evolution Gaming
+            </span>
+            <span class="status-value" id="gameStatus">Verificando...</span>
+        </div>
+        
+        <div class="status-item">
+            <span class="status-label">Mesa Ativa</span>
+            <span class="status-value" id="tableId">-</span>
+        </div>
+        
+        <div class="status-item">
+            <span class="status-label">Saldo</span>
+            <span class="status-value" id="balance">R$ 0,00</span>
+        </div>
+    </div>
+    
+    <div class="status-card">
+        <div style="font-weight: bold; margin-bottom: 8px;">Estatísticas</div>
+        <div class="status-item">
+            <span>Player</span>
+            <span class="status-value" id="playerCount">0</span>
+        </div>
+        <div class="status-item">
+            <span>Banker</span>
+            <span class="status-value" id="bankerCount">0</span>
+        </div>
+        <div class="status-item">
+            <span>Tie</span>
+            <span class="status-value" id="tieCount">0</span>
+        </div>
+    </div>
+    
+    <button class="button" id="connectBtn">🔌 Conectar MCP Server</button>
+    <button class="button" id="monitorBtn" disabled>▶️ Iniciar Monitoramento</button>
+    
+    <div class="logs" id="logs">
+        <div class="log-item">🚀 Extensão inicializada</div>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>

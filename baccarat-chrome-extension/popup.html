@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Baccarat Monitor Elite</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            width: 380px;
+            min-height: 500px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(90deg, #FF6B35, #F7931E);
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 2px,
+                rgba(255,255,255,0.05) 2px,
+                rgba(255,255,255,0.05) 4px
+            );
+            animation: shimmer 3s linear infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        .title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .subtitle {
+            font-size: 12px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .status-section {
+            padding: 20px;
+        }
+        
+        .status-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 10px 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .status-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-2px);
+        }
+        
+        .status-header {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #FFD700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 8px 0;
+            font-size: 13px;
+        }
+        
+        .status-label {
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .status-value {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        .status-connected {
+            background: linear-gradient(90deg, #4CAF50, #45a049);
+            color: white;
+        }
+        
+        .status-disconnected {
+            background: linear-gradient(90deg, #f44336, #d32f2f);
+            color: white;
+        }
+        
+        .status-warning {
+            background: linear-gradient(90deg, #FF9800, #F57C00);
+            color: white;
+        }
+        
+        .indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .indicator.green {
+            background: #4CAF50;
+            box-shadow: 0 0 10px #4CAF50;
+        }
+        
+        .indicator.red {
+            background: #f44336;
+            box-shadow: 0 0 10px #f44336;
+        }
+        
+        .indicator.yellow {
+            background: #FF9800;
+            box-shadow: 0 0 10px #FF9800;
+        }
+        
+        .game-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        
+        .stat-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-box:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .stat-label {
+            font-size: 10px;
+            opacity: 0.7;
+            margin-bottom: 4px;
+        }
+        
+        .stat-value {
+            font-size: 16px;
+            font-weight: bold;
+            color: #FFD700;
+        }
+        
+        .button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 8px 0;
+            font-size: 13px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+        }
+        
+        .button:active {
+            transform: translateY(0);
+        }
+        
+        .button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .button-success {
+            background: linear-gradient(90deg, #4CAF50, #45a049);
+        }
+        
+        .button-warning {
+            background: linear-gradient(90deg, #FF9800, #F57C00);
+        }
+        
+        .button-danger {
+            background: linear-gradient(90deg, #f44336, #d32f2f);
+        }
+        
+        .recent-results {
+            display: flex;
+            gap: 5px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+        
+        .result-bead {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .result-B {
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+        }
+        
+        .result-P {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+        }
+        
+        .result-T {
+            background: linear-gradient(135deg, #4CAF50, #388E3C);
+        }
+        
+        .logs-section {
+            max-height: 150px;
+            overflow-y: auto;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            padding: 10px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .log-item {
+            font-size: 10px;
+            margin: 2px 0;
+            opacity: 0.8;
+            padding: 2px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .log-item:last-child {
+            border-bottom: none;
+        }
+        
+        .log-timestamp {
+            color: #666;
+            margin-right: 8px;
+        }
+        
+        .footer {
+            padding: 15px;
+            text-align: center;
+            font-size: 10px;
+            opacity: 0.6;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .config-section {
+            display: none;
+            padding: 20px;
+        }
+        
+        .config-item {
+            margin: 15px 0;
+        }
+        
+        .config-label {
+            font-size: 12px;
+            margin-bottom: 5px;
+            color: #FFD700;
+        }
+        
+        .config-input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 12px;
+        }
+        
+        .config-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .tabs {
+            display: flex;
+            background: rgba(255, 255, 255, 0.05);
+            margin: 0 20px;
+            border-radius: 8px;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 11px;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            background: rgba(99, 102, 241, 0.3);
+            border-radius: 8px;
+        }
+        
+        .spinning {
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 3px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="title">🎯 Baccarat Elite Monitor</div>
+        <div class="subtitle">Evolution Gaming Real-Time</div>
+    </div>
+    
+    <!-- Tabs -->
+    <div class="tabs">
+        <div class="tab active" data-tab="status">📊 Status</div>
+        <div class="tab" data-tab="config">⚙️ Config</div>
+        <div class="tab" data-tab="logs">📋 Logs</div>
+    </div>
+    
+    <!-- Status Tab -->
+    <div id="status-tab" class="status-section">
+        <!-- Conexão MCP -->
+        <div class="status-card">
+            <div class="status-header">
+                🔌 Conexão MCP Server
+            </div>
+            <div class="status-item">
+                <span class="status-label">
+                    <span class="indicator" id="mcpIndicator"></span>
+                    Status
+                </span>
+                <span class="status-value" id="mcpStatus">Verificando...</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Servidor</span>
+                <span class="status-value" id="mcpUrl">localhost:8765</span>
+            </div>
+        </div>
+        
+        <!-- Status do Jogo -->
+        <div class="status-card">
+            <div class="status-header">
+                🎰 Evolution Gaming
+            </div>
+            <div class="status-item">
+                <span class="status-label">
+                    <span class="indicator" id="gameIndicator"></span>
+                    Jogo Ativo
+                </span>
+                <span class="status-value" id="gameStatus">Aguardando...</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Mesa</span>
+                <span class="status-value" id="tableId">-</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Round</span>
+                <span class="status-value" id="roundNumber">0</span>
+            </div>
+        </div>
+        
+        <!-- Estatísticas do Jogo -->
+        <div class="status-card">
+            <div class="status-header">
+                📈 Estatísticas
+            </div>
+            <div class="game-stats">
+                <div class="stat-box">
+                    <div class="stat-label">BANKER</div>
+                    <div class="stat-value" id="bankerCount">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">PLAYER</div>
+                    <div class="stat-value" id="playerCount">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">TIE</div>
+                    <div class="stat-value" id="tieCount">0</div>
+                </div>
+            </div>
+            
+            <div class="status-item">
+                <span class="status-label">Apostas</span>
+                <span class="status-value" id="bettingStatus">Fechadas</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Tempo Restante</span>
+                <span class="status-value" id="timeLeft">0s</span>
+            </div>
+        </div>
+        
+        <!-- Últimos Resultados -->
+        <div class="status-card">
+            <div class="status-header">
+                🎲 Últimos Resultados
+            </div>
+            <div class="recent-results" id="recentResults">
+                <!-- Resultados serão inseridos aqui -->
+            </div>
+        </div>
+        
+        <!-- Controles -->
+        <button class="button" id="connectBtn">🔌 Conectar MCP</button>
+        <button class="button button-success" id="captureBtn" disabled>📸 Capturar Estado</button>
+        <button class="button button-warning" id="testBtn">🧪 Teste Seletores</button>
+    </div>
+    
+    <!-- Config Tab -->
+    <div id="config-tab" class="config-section">
+        <div class="status-card">
+            <div class="status-header">⚙️ Configurações MCP</div>
+            
+            <div class="config-item">
+                <div class="config-label">URL do Servidor MCP</div>
+                <input type="text" class="config-input" id="mcpUrlInput" 
+                       placeholder="ws://localhost:8765" value="ws://localhost:8765">
+            </div>
+            
+            <div class="config-item">
+                <div class="config-label">Timeout Reconexão (ms)</div>
+                <input type="number" class="config-input" id="reconnectTimeout" 
+                       placeholder="5000" value="5000">
+            </div>
+        </div>
+        
+        <div class="status-card">
+            <div class="status-header">🎯 Seletores CSS Personalizados</div>
+            
+            <div class="config-item">
+                <div class="config-label">Roadmap Container</div>
+                <input type="text" class="config-input" id="roadmapSelector" 
+                       placeholder=".roadmap-container, .roads-container">
+            </div>
+            
+            <div class="config-item">
+                <div class="config-label">Result Beads</div>
+                <input type="text" class="config-input" id="beadSelector" 
+                       placeholder=".bead-item, .result-item">
+            </div>
+            
+            <div class="config-item">
+                <div class="config-label">Betting Timer</div>
+                <input type="text" class="config-input" id="timerSelector" 
+                       placeholder=".timer, .countdown">
+            </div>
+        </div>
+        
+        <button class="button button-success" id="saveConfigBtn">💾 Salvar Configurações</button>
+        <button class="button button-danger" id="resetConfigBtn">🔄 Restaurar Padrões</button>
+    </div>
+    
+    <!-- Logs Tab -->
+    <div id="logs-tab" class="config-section">
+        <div class="status-card">
+            <div class="status-header">📋 Logs do Sistema</div>
+            <div class="logs-section" id="logsContainer">
+                <!-- Logs serão inseridos aqui -->
+            </div>
+            <button class="button" id="clearLogsBtn">🗑️ Limpar Logs</button>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+        v1.0.0 | Baccarat Elite Monitor<br>
+        <span id="lastUpdate">Última atualização: Nunca</span>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>

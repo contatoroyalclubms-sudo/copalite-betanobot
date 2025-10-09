@@ -42,6 +42,15 @@ pytest-asyncio==0.24.0
 # YAML Configuration
 PyYAML==6.0.2
 
+# ===== MCP SERVERS DEPENDENCIES =====
+
+# Flask para dashboard web
+flask==3.0.0
+flask-socketio==5.3.6
+
+# Asyncio utilities
+aiofiles==23.2.1
+
 # ===== OPTIONAL (for advanced features) =====
 
 # Machine Learning (for future ML module)

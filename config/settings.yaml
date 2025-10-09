@@ -1,0 +1,166 @@
+# Betano Baccarat Automation - Configuration
+# All-in-one settings file
+
+# OCR Configuration
+ocr:
+  # Region of Interest (screen coordinates)
+  # Adjust these for your screen resolution
+  # You can use scripts/calibrate_roi.py to find correct values
+  roi:
+    x: 100
+    y: 200
+    width: 360
+    height: 120
+
+  # Capture rate
+  fps: 2.0  # 2 frames per second = capture every 500ms
+
+  # Detection settings
+  confidence_threshold: 0.75  # 0.0-1.0
+  resize_factor: 2.0  # Scale image 2x for better OCR
+
+  # Strategies (enable/disable)
+  strategies:
+    ocr_text: true      # EasyOCR text detection
+    color_detection: true   # Color-based (blue/red/green)
+    template_matching: false  # Icon matching (requires templates)
+
+  # Preprocessing
+  preprocessing:
+    adaptive_threshold: true
+    denoise: true
+    morphology: true
+
+# Browser Navigation
+navigation:
+  enabled: true  # Auto-open browser
+  headless: false  # Show browser window
+
+  betano:
+    url: "https://www.betano.com"
+    table_name: "Baccarat A"
+    direct_url: "https://www.betano.com/casino/live/games/baccarat-a/"
+
+  # Timeouts (seconds)
+  timeouts:
+    page_load: 30
+    element_wait: 10
+    login_wait: 15
+
+  # Anti-detection
+  anti_detection:
+    random_delays: true
+    human_typing: true
+    mouse_curves: true
+    random_scrolling: false
+
+# Pipeline
+pipeline:
+  # CSV logging
+  csv:
+    directory: "data/live"
+    rotation: "daily"  # daily, hourly, or none
+    filename_pattern: "live_results_{date}.csv"
+
+  # Event queue
+  queue:
+    maxsize: 1000
+
+  # Watchdog
+  watchdog:
+    enabled: true
+    check_interval: 30  # seconds
+    failure_threshold: 5  # failures before recovery
+
+# Telegram Notifications
+telegram:
+  enabled: true
+  bot_token: "${TELEGRAM_BOT_TOKEN}"  # Set in .env
+  chat_id: "${TELEGRAM_CHAT_ID}"      # Set in .env
+
+  # Throttling
+  min_interval: 60  # seconds between signals
+  max_daily_signals: 50
+
+  # What to send
+  notifications:
+    startup: true
+    signals: true
+    errors: true
+    stats: true
+    shutdown: true
+
+# Analysis (integrates with betano_analyzer)
+analysis:
+  # Minimum confidence to generate signal
+  min_confidence: 65  # 65%
+
+  # Confluence settings
+  confluence:
+    min_agreement: 0.80  # 80% = 5/6 roads agree
+    min_confidence_per_road: 0.65
+
+  # Bankroll management
+  bankroll:
+    default: 1000  # R$
+    stake_method: "kelly_fractional"  # fixed, kelly, kelly_fractional
+    kelly_fraction: 0.25  # 25% of full Kelly
+    max_stake_percent: 3.0  # Never bet more than 3%
+
+  # Risk management
+  risk:
+    stop_loss_daily: 0.10  # Stop at -10% per day
+    stop_loss_consecutive: 2  # Stop after 2 losses
+    take_profit_daily: 0.30  # Target +30% per day
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s [%(levelname)s] %(message)s"
+
+  files:
+    main: "logs/automation.log"
+    ocr: "logs/ocr.log"
+    navigator: "logs/navigator.log"
+    analysis: "logs/analysis.log"
+
+  rotation:
+    max_bytes: 10485760  # 10MB
+    backup_count: 5
+
+# ROI Profiles (by screen resolution)
+# Use scripts/calibrate_roi.py to generate
+roi_profiles:
+  "1920x1080":
+    x: 100
+    y: 200
+    width: 360
+    height: 120
+
+  "2560x1440":
+    x: 133
+    y: 267
+    width: 480
+    height: 160
+
+  "3840x2160":  # 4K
+    x: 200
+    y: 400
+    width: 720
+    height: 240
+
+# Advanced Settings
+advanced:
+  # Multi-threading
+  max_workers: 4
+
+  # Performance
+  frame_buffer_size: 10
+
+  # Debug
+  save_debug_screenshots: true
+  debug_screenshot_interval: 300  # seconds
+
+  # Recovery
+  max_recovery_attempts: 3
+  recovery_cooldown: 60  # seconds

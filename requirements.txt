@@ -1,0 +1,75 @@
+# ===== BETANO BACCARAT AUTOMATION - DEPENDENCIES =====
+
+# ===== EXISTING DEPENDENCIES (from betano_analyzer) =====
+# Web Automation - Playwright
+playwright==1.45.0
+playwright-stealth==1.0.6
+
+# Telegram Bot
+python-telegram-bot==21.5
+
+# Data Analysis
+pandas==2.2.2
+numpy==1.26.4
+
+# Storage
+aiosqlite==0.20.0
+
+# Utilities
+python-dotenv==1.0.1
+colorama==0.4.6
+
+# ===== NEW DEPENDENCIES (for OCR automation) =====
+
+# OCR - Text recognition
+easyocr==1.7.1
+
+# Computer Vision - OpenCV
+opencv-python==4.10.0.84
+
+# Screen Capture
+pyautogui==0.9.54
+Pillow==10.4.0
+
+# Browser Automation - Selenium + Anti-detection
+selenium==4.25.0
+undetected-chromedriver==3.5.5
+
+# Testing
+pytest==8.3.3
+pytest-asyncio==0.24.0
+
+# YAML Configuration
+PyYAML==6.0.2
+
+# ===== OPTIONAL (for advanced features) =====
+
+# Machine Learning (for future ML module)
+# scikit-learn==1.5.2
+
+# Web Dashboard (for future dashboard)
+# fastapi==0.115.0
+# uvicorn==0.31.0
+# jinja2==3.1.4
+
+# Plotting (for backtest reports)
+# matplotlib==3.9.2
+
+# ===== INSTALLATION NOTES =====
+
+# 1. Install requirements:
+#    pip install -r requirements.txt
+
+# 2. Install Playwright browsers:
+#    playwright install chromium
+
+# 3. For EasyOCR (first run downloads models ~100MB):
+#    Just run the OCR - models download automatically
+
+# 4. If GPU available for EasyOCR:
+#    pip install torch torchvision
+
+# ===== SYSTEM REQUIREMENTS =====
+# Python: 3.8+
+# RAM: 4GB minimum, 8GB recommended
+# Storage: 500MB for dependencies + models
